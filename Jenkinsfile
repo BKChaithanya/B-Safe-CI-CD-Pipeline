@@ -29,9 +29,14 @@ pipeline {
             steps {
                 sh '''
                     docker run --rm \
-                    $DOCKERHUB_USER/$IMAGE_NAME:$IMAGE_TAG \
-                    pytest -v --junitxml=test-results.xml
-                '''
+                    -v "$WORKSPACE:/reports"stage('Automated Testing') {
+    steps {
+        sh '''
+            docker run --rm \
+            -v "$WORKSPACE:/reports" \
+            $DOCKERHUB_USER/$IMAGE_NAME:$IMAGE_TAG \
+             pytest -v --junitxml=/reports/test-results.xml
+             '''
             }
             post {
                 always {
