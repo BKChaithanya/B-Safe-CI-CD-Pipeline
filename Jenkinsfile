@@ -5,7 +5,7 @@ pipeline {
     environment {
         IMAGE_NAME = 'bsafe-healthcare'
         CONTAINER_NAME = 'bsafe-app'
-        DOCKERHUB_USER = 'YOUR_DOCKERHUB_USERNAME'
+        DOCKERHUB_USER = 'chaithanyabk23'
         IMAGE_TAG = 'latest'
     }
 
