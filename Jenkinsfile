@@ -29,7 +29,9 @@ pipeline {
           sh '''
             docker run --rm \
             -v "$WORKSPACE:/workspace" \
-            $DOCKERHUB_USER/$IMAGE_NAME:$IMAGE_TAG \
+            -w /app \
+            -e PYTHONPATH=/app \
+            chaithanyabk23/bsafe-healthcare:latest \
             pytest -v --junitxml=/workspace/test-results.xml
         '''
         }
