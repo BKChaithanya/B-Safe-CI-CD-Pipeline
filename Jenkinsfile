@@ -24,29 +24,23 @@ pipeline {
                 '''
             }
         }
-
         stage('Automated Testing') {
-            steps {
-                sh '''
-                    docker run --rm \
-                    -v "$WORKSPACE:/reports"stage('Automated Testing') {
-    steps {
-        sh '''
+         steps {
+          sh '''
             docker run --rm \
-            -v "$WORKSPACE:/reports" \
+            -v "$WORKSPACE:/workspace" \
             $DOCKERHUB_USER/$IMAGE_NAME:$IMAGE_TAG \
-             pytest -v --junitxml=/reports/test-results.xml
-             '''
-            }
-            post {
-                always {
-                    junit allowEmptyResults: true,
-                          testResults: 'test-results.xml'
-                }
-            }
+            pytest -v --junitxml=/workspace/test-results.xml
+        '''
         }
+        post {
+         always {
+            junit allowEmptyResults: true, testResults: 'test-results.xml'
+        }
+    }
+}
 
-        stage('Push to Docker Hub') {
+         stage('Push to Docker Hub') {
             steps {
                 withCredentials([
                     usernamePassword(
@@ -97,3 +91,4 @@ pipeline {
         }
     }
 }
+
