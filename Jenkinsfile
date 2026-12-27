@@ -56,7 +56,7 @@ pipeline {
                         -u "$DH_USER" --password-stdin
 
                         docker push \
-                        $DOCKERHUB_USER/$IMAGE_NAME:$IMAGE_TAG
+                        $DH_USER/$IMAGE_NAME:$IMAGE_TAG
 
                         docker logout
                     '''
